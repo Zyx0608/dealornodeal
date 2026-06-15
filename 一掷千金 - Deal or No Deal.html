@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<!-- saved from url=(0155)https://amyyy.chatopens.vip/file_download/saasnexus-6a2f45aa-e564-83ea-affa-eec92baf0df1:26ca59a3-0735-4b8f-b2ed-cbb507b258ee:mnt_data_deal_or_no_deal.html -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>一掷千金 - Deal or No Deal</title>
+  <style>
+    :root {
+      --gold: #f7c948;
+      --deep-gold: #b98212;
+      --bg: #07070b;
+      --panel: rgba(18, 18, 26, 0.92);
+      --red: #d92d20;
+      --green: #12b76a;
+      --blue: #4cc9f0;
+      --muted: #4b5563;
+      --text: #fff7d6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, rgba(247, 201, 72, 0.22), transparent 35%),
+        linear-gradient(135deg, #030305, #11111b 55%, #050507);
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: min(1280px, 96vw);
+      margin: 0 auto;
+      padding: 18px 0 28px;
+    }
+
+    header {
+      text-align: center;
+      padding: 10px 0 14px;
+      position: relative;
+    }
+
+    h1 {
+      margin: 0;
+      letter-spacing: 6px;
+      font-size: clamp(30px, 5vw, 64px);
+      color: var(--gold);
+      text-shadow: 0 0 20px rgba(247, 201, 72, 0.8), 0 0 60px rgba(217, 45, 32, 0.35);
+    }
+
+    .subtitle {
+      margin-top: 4px;
+      color: #d8c28a;
+      letter-spacing: 3px;
+      font-size: 14px;
+    }
+
+    .money-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(26, 23, 11, 0.9), rgba(10, 10, 15, 0.94));
+      border: 2px solid rgba(247, 201, 72, 0.55);
+      border-radius: 18px;
+      box-shadow: 0 0 30px rgba(247, 201, 72, 0.15), inset 0 0 20px rgba(247, 201, 72, 0.08);
+    }
+
+    .money-column {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+      gap: 8px;
+    }
+
+    .money-item {
+      text-align: center;
+      padding: 7px 5px;
+      border-radius: 9px;
+      font-weight: 800;
+      color: #120d02;
+      background: linear-gradient(180deg, #fff3a8, var(--gold) 55%, #ba7d11);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 0 12px rgba(247, 201, 72, 0.2);
+      transition: all 0.35s ease;
+    }
+
+    .money-item.eliminated {
+      background: linear-gradient(180deg, #2b2b32, #15151a);
+      color: #737373;
+      text-decoration: line-through;
+      filter: grayscale(1);
+      opacity: 0.48;
+      transform: scale(0.96);
+    }
+
+    .main-stage {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .case-stage {
+      min-height: 430px;
+      padding: 24px;
+      border-radius: 24px;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(247, 201, 72, 0.16), transparent 30%),
+        linear-gradient(180deg, rgba(23, 23, 32, 0.92), rgba(6, 6, 10, 0.96));
+      box-shadow: inset 0 0 60px rgba(255,255,255,0.03), 0 20px 80px rgba(0,0,0,0.45);
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 16px;
+      justify-items: center;
+      align-items: center;
+    }
+
+    .case {
+      width: min(112px, 11vw);
+      height: 74px;
+      min-width: 62px;
+      border: 0;
+      cursor: pointer;
+      border-radius: 12px;
+      color: #171006;
+      font-weight: 900;
+      font-size: clamp(16px, 2vw, 24px);
+      position: relative;
+      background: linear-gradient(180deg, #fff0a4, #f3bf39 45%, #a86e11 100%);
+      box-shadow:
+        0 9px 0 #6e4307,
+        0 0 22px rgba(247, 201, 72, 0.34),
+        inset 0 2px 0 rgba(255,255,255,0.78);
+      transform: translateY(0);
+      transition: transform .15s ease, filter .25s ease, box-shadow .25s ease;
+    }
+
+    .case::before {
+      content: "";
+      position: absolute;
+      width: 38%;
+      height: 12px;
+      border: 4px solid #5d3907;
+      border-bottom: 0;
+      border-radius: 12px 12px 0 0;
+      left: 31%;
+      top: -12px;
+      opacity: 0.9;
+    }
+
+    .case:hover:not(:disabled) {
+      transform: translateY(-4px) scale(1.04);
+      filter: brightness(1.13);
+      box-shadow: 0 12px 0 #6e4307, 0 0 32px rgba(247, 201, 72, 0.58);
+    }
+
+    .case.player {
+      outline: 4px solid var(--blue);
+      box-shadow: 0 9px 0 #07384b, 0 0 30px rgba(76, 201, 240, 0.95);
+      background: linear-gradient(180deg, #d9f7ff, #4cc9f0 55%, #176b82);
+    }
+
+    .case.opened {
+      color: #ddd;
+      background: linear-gradient(180deg, #555, #25252b);
+      box-shadow: 0 3px 0 #111, inset 0 0 18px rgba(0,0,0,0.4);
+      transform: translateY(8px) rotateX(8deg);
+      cursor: default;
+      filter: grayscale(0.8);
+    }
+
+    .case.opening {
+      animation: popOpen .7s ease both;
+    }
+
+    @keyframes popOpen {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.18) rotate(-2deg); filter: brightness(1.8); }
+      100% { transform: translateY(8px) rotateX(8deg); }
+    }
+
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .status-card, .banker-panel, .narration-box {
+      border-radius: 20px;
+      background: var(--panel);
+      border: 1px solid rgba(247, 201, 72, 0.28);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.35), inset 0 0 30px rgba(247, 201, 72, 0.03);
+    }
+
+    .status-card {
+      padding: 16px;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 14px;
+    }
+
+    .status-row:last-child { border-bottom: 0; }
+    .status-value { color: var(--gold); font-weight: 900; text-align: right; }
+
+    .narration-box {
+      margin-top: 18px;
+      min-height: 84px;
+      padding: 18px 20px;
+      font-size: clamp(16px, 2vw, 22px);
+      line-height: 1.6;
+      color: #fff0b8;
+      position: relative;
+    }
+
+    .narration-box::before {
+      content: "旁白";
+      position: absolute;
+      top: -13px;
+      left: 18px;
+      padding: 3px 12px;
+      border-radius: 20px;
+      background: var(--gold);
+      color: #120d02;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .banker-panel {
+      padding: 18px;
+      flex: 1;
+      min-height: 282px;
+      background:
+        radial-gradient(circle at 55% 10%, rgba(217, 45, 32, 0.18), transparent 34%),
+        linear-gradient(180deg, rgba(24, 16, 20, 0.96), rgba(8, 8, 13, 0.96));
+    }
+
+    .banker-figure {
+      height: 110px;
+      position: relative;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(70, 0, 15, 0.48), rgba(0,0,0,0.6));
+    }
+
+    .banker-figure::before {
+      content: "";
+      width: 74px;
+      height: 74px;
+      border-radius: 50% 50% 44% 44%;
+      background: #050505;
+      box-shadow: 0 0 30px rgba(217, 45, 32, 0.6);
+      position: absolute;
+      top: 12px;
+    }
+
+    .banker-figure::after {
+      content: "☎";
+      position: absolute;
+      right: 22px;
+      top: 18px;
+      font-size: 38px;
+      color: var(--gold);
+      opacity: 0.9;
+      animation: phonePulse 1.2s infinite;
+    }
+
+    .body-shadow {
+      width: 150px;
+      height: 80px;
+      background: #030303;
+      clip-path: polygon(36% 0, 64% 0, 100% 100%, 0 100%);
+      border-radius: 20px 20px 0 0;
+    }
+
+    @keyframes phonePulse {
+      0%, 100% { transform: rotate(0deg); opacity: 0.7; }
+      50% { transform: rotate(8deg) scale(1.08); opacity: 1; }
+    }
+
+    .offer-box {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(0,0,0,0.48);
+      border: 1px solid rgba(247, 201, 72, 0.22);
+      min-height: 86px;
+    }
+
+    .offer-title { color: #c9b27b; font-size: 13px; }
+    .offer-amount {
+      margin-top: 6px;
+      color: var(--gold);
+      font-size: clamp(24px, 3vw, 38px);
+      font-weight: 1000;
+      text-shadow: 0 0 18px rgba(247, 201, 72, 0.45);
+    }
+
+    .banker-message {
+      margin-top: 8px;
+      color: #f7dfaa;
+      line-height: 1.45;
+      min-height: 40px;
+    }
+
+    .button-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .decision-button, .control-button {
+      border: 0;
+      border-radius: 12px;
+      padding: 14px 10px;
+      font-weight: 1000;
+      color: white;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: transform .14s ease, filter .2s ease, opacity .2s ease;
+    }
+
+    .decision-button:hover:not(:disabled), .control-button:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.08);
+    }
+
+    .decision-button:disabled, .control-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.38;
+    }
+
+    .deal { background: linear-gradient(180deg, #32d583, #039855); box-shadow: 0 0 20px rgba(18, 183, 106, 0.35); }
+    .no-deal { background: linear-gradient(180deg, #f04438, #b42318); box-shadow: 0 0 20px rgba(217, 45, 32, 0.35); }
+    .restart { width: 100%; margin-top: 10px; background: linear-gradient(180deg, #f7c948, #b98212); color: #171006; }
+
+
+
+    .showcase-overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: radial-gradient(circle at center, rgba(247, 201, 72, 0.18), rgba(0,0,0,0.78) 58%);
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .showcase-overlay.show { display: grid; }
+
+    .showcase-card {
+      width: min(440px, 86vw);
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(35, 24, 8, 0.95), rgba(6, 6, 10, 0.98));
+      border: 2px solid rgba(247, 201, 72, 0.62);
+      box-shadow: 0 0 90px rgba(247, 201, 72, 0.28), inset 0 0 34px rgba(247, 201, 72, 0.06);
+      transform: translateY(80px) scale(0.38);
+      opacity: 0;
+      animation: flyToFront 1.05s cubic-bezier(.16,.9,.2,1) forwards;
+    }
+
+    .showcase-case {
+      width: 220px;
+      height: 145px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      color: #171006;
+      font-size: 54px;
+      font-weight: 1000;
+      background: linear-gradient(180deg, #fff0a4, #f3bf39 45%, #a86e11 100%);
+      box-shadow: 0 16px 0 #6e4307, 0 0 44px rgba(247, 201, 72, 0.62), inset 0 3px 0 rgba(255,255,255,0.78);
+      position: relative;
+    }
+
+    .showcase-case::before {
+      content: "";
+      position: absolute;
+      width: 38%;
+      height: 24px;
+      border: 8px solid #5d3907;
+      border-bottom: 0;
+      border-radius: 20px 20px 0 0;
+      left: 31%;
+      top: -25px;
+    }
+
+    .showcase-case.reveal {
+      animation: frontOpen .9s ease forwards;
+    }
+
+    .showcase-amount {
+      margin-top: 22px;
+      min-height: 54px;
+      color: var(--gold);
+      font-size: clamp(34px, 7vw, 58px);
+      font-weight: 1000;
+      text-shadow: 0 0 28px rgba(247, 201, 72, 0.65);
+      opacity: 0;
+      transform: scale(0.65);
+    }
+
+    .showcase-amount.show {
+      animation: amountReveal .8s ease forwards;
+    }
+
+    @keyframes flyToFront {
+      0% { transform: translateY(100px) scale(0.3); opacity: 0; filter: blur(6px); }
+      65% { transform: translateY(-14px) scale(1.04); opacity: 1; filter: blur(0); }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    @keyframes frontOpen {
+      0% { transform: rotateX(0) scale(1); filter: brightness(1); }
+      45% { transform: rotateX(12deg) scale(1.12); filter: brightness(1.8); }
+      100% { transform: rotateX(64deg) scale(0.96); filter: brightness(0.72); opacity: 0.52; }
+    }
+
+    @keyframes amountReveal {
+      0% { opacity: 0; transform: scale(0.65); }
+      55% { opacity: 1; transform: scale(1.18); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 18px;
+      background: rgba(0, 0, 0, 0.76);
+      z-index: 10;
+    }
+
+    .modal.show { display: grid; }
+
+    .modal-card {
+      width: min(680px, 96vw);
+      padding: 28px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #19191f, #08080c);
+      border: 2px solid rgba(247, 201, 72, 0.6);
+      box-shadow: 0 0 70px rgba(247, 201, 72, 0.2);
+      text-align: center;
+    }
+
+    .modal-card h2 { color: var(--gold); margin-top: 0; font-size: 34px; }
+    .result-prize { font-size: 42px; font-weight: 1000; color: var(--gold); margin: 14px 0; }
+    .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+    .result-box { padding: 14px; border-radius: 14px; background: rgba(255,255,255,0.06); }
+    .tiny { color: #c7b98c; font-size: 13px; }
+
+    .shake { animation: shake .35s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    @media (max-width: 900px) {
+      .main-stage { grid-template-columns: 1fr; }
+      .cases-grid { grid-template-columns: repeat(5, 1fr); }
+      .case { width: 74px; height: 58px; }
+      .side-panel { flex-direction: column; }
+      .money-board { grid-template-columns: 1fr; }
+    }
+  </style>
+<link rel="stylesheet" href="./一掷千金 - Deal or No Deal_files/Global.css"><link rel="stylesheet" href="./一掷千金 - Deal or No Deal_files/Global(1).css"><link rel="stylesheet" href="./一掷千金 - Deal or No Deal_files/SoruxGPT.css"></head>
+<body>
+  <div class="app" id="app">
+    <header>
+      <h1>一掷千金</h1>
+      <div class="subtitle">DEAL OR NO DEAL</div>
+    </header>
+
+    <section class="money-board" id="moneyBoard">
+        <div class="money-column"><div class="money-item " data-amount="0.1">¥0.1</div><div class="money-item " data-amount="1">¥1</div><div class="money-item " data-amount="5">¥5</div><div class="money-item " data-amount="10">¥10</div><div class="money-item " data-amount="25">¥25</div><div class="money-item " data-amount="50">¥50</div><div class="money-item " data-amount="75">¥75</div><div class="money-item " data-amount="100">¥100</div><div class="money-item " data-amount="200">¥200</div><div class="money-item " data-amount="300">¥300</div><div class="money-item " data-amount="400">¥400</div><div class="money-item " data-amount="500">¥500</div><div class="money-item " data-amount="750">¥750</div></div>
+        <div class="money-column"><div class="money-item " data-amount="1000">¥1,000</div><div class="money-item " data-amount="5000">¥5,000</div><div class="money-item " data-amount="10000">¥10,000</div><div class="money-item " data-amount="25000">¥25,000</div><div class="money-item " data-amount="50000">¥50,000</div><div class="money-item " data-amount="75000">¥75,000</div><div class="money-item " data-amount="100000">¥100,000</div><div class="money-item " data-amount="200000">¥200,000</div><div class="money-item " data-amount="300000">¥300,000</div><div class="money-item " data-amount="400000">¥400,000</div><div class="money-item " data-amount="500000">¥500,000</div><div class="money-item " data-amount="750000">¥750,000</div><div class="money-item " data-amount="1000000">¥1,000,000</div></div>
+      </section>
+
+    <main class="main-stage">
+      <section class="case-stage">
+        <div class="cases-grid" id="casesGrid"><button class="case closed" onclick="handleCaseClick(1)">01</button><button class="case closed" onclick="handleCaseClick(2)">02</button><button class="case closed" onclick="handleCaseClick(3)">03</button><button class="case closed" onclick="handleCaseClick(4)">04</button><button class="case closed" onclick="handleCaseClick(5)">05</button><button class="case closed" onclick="handleCaseClick(6)">06</button><button class="case closed" onclick="handleCaseClick(7)">07</button><button class="case closed" onclick="handleCaseClick(8)">08</button><button class="case closed" onclick="handleCaseClick(9)">09</button><button class="case closed" onclick="handleCaseClick(10)">10</button><button class="case closed" onclick="handleCaseClick(11)">11</button><button class="case closed" onclick="handleCaseClick(12)">12</button><button class="case closed" onclick="handleCaseClick(13)">13</button><button class="case closed" onclick="handleCaseClick(14)">14</button><button class="case closed" onclick="handleCaseClick(15)">15</button><button class="case closed" onclick="handleCaseClick(16)">16</button><button class="case closed" onclick="handleCaseClick(17)">17</button><button class="case closed" onclick="handleCaseClick(18)">18</button><button class="case closed" onclick="handleCaseClick(19)">19</button><button class="case closed" onclick="handleCaseClick(20)">20</button><button class="case closed" onclick="handleCaseClick(21)">21</button><button class="case closed" onclick="handleCaseClick(22)">22</button><button class="case closed" onclick="handleCaseClick(23)">23</button><button class="case closed" onclick="handleCaseClick(24)">24</button><button class="case closed" onclick="handleCaseClick(25)">25</button><button class="case closed" onclick="handleCaseClick(26)">26</button></div>
+      </section>
+
+      <aside class="side-panel">
+        <section class="status-card">
+          <div class="status-row"><span>阶段</span><span class="status-value" id="phaseText">选择你的箱子</span></div>
+          <div class="status-row"><span>你的箱子</span><span class="status-value" id="playerCaseText">未选择</span></div>
+          <div class="status-row"><span>当前轮次</span><span class="status-value" id="roundText">-</span></div>
+          <div class="status-row"><span>本轮还需开箱</span><span class="status-value" id="needOpenText">-</span></div>
+          <button class="control-button restart" onclick="initGame()">重新开始</button>
+        </section>
+
+        <section class="banker-panel">
+          <div class="banker-figure"><div class="body-shadow"></div></div>
+          <div class="offer-box">
+            <div class="offer-title">银行家报价</div>
+            <div class="offer-amount" id="offerAmount">等待来电</div>
+            <div class="banker-message" id="bankerMessage">黑影坐在电话旁，安静地观察你的每一步。</div>
+          </div>
+          <div class="button-row">
+            <button class="decision-button deal" id="dealBtn" onclick="chooseDeal()" disabled="">DEAL</button>
+            <button class="decision-button no-deal" id="noDealBtn" onclick="chooseNoDeal()" disabled="">NO DEAL</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <section class="narration-box" id="narration">命运已经被锁进了26个箱子里。请选择一个属于你的箱子。</section>
+  </div>
+
+
+
+  <div class="showcase-overlay" id="showcaseOverlay">
+    <div class="showcase-card">
+      <div>
+        <div class="showcase-case" id="showcaseCase">01</div>
+        <div class="showcase-amount" id="showcaseAmount">¥0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="resultModal">
+    <div class="modal-card">
+      <h2 id="resultTitle">游戏结束</h2>
+      <div class="tiny">你最终获得</div>
+      <div class="result-prize" id="resultPrize">¥0</div>
+      <div id="resultDescription"></div>
+      <div class="result-grid" id="resultGrid"></div>
+      <button class="control-button restart" onclick="closeModalAndRestart()">再玩一局</button>
+    </div>
+  </div>
+
+  <script>
+    const AMOUNTS = [0.1, 1, 5, 10, 25, 50, 75, 100, 200, 300, 400, 500, 750, 1000, 5000, 10000, 25000, 50000, 75000, 100000, 200000, 300000, 400000, 500000, 750000, 1000000];
+    const OPEN_PLAN = [6, 5, 4, 3, 2, 1, 1, 1, 1, 1];
+
+    let state = {};
+
+    const bankerLines = [
+      "你刚刚失去了一个很大的数字。我想，你该冷静一点。",
+      "我喜欢你的勇气，但勇气有时候很贵。",
+      "这个价格，足够让你安全离开。",
+      "继续下去，你可能什么都拿不到。",
+      "你还敢继续吗？这通电话，也许是在救你。",
+      "我愿意买下你的不确定性。"
+    ];
+
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function formatMoney(value) {
+      if (value < 1) return value.toFixed(1);
+      return value.toLocaleString("zh-CN", { maximumFractionDigits: 0 });
+    }
+
+    function average(nums) {
+      return nums.reduce((a, b) => a + b, 0) / nums.length;
+    }
+
+    function random(min, max) {
+      return min + Math.random() * (max - min);
+    }
+
+    function getBankerFactor(roundIndex) {
+      // 节目感更强：前期银行家压价，后期也最多给到期望值的90%。
+      if (roundIndex <= 1) return random(0.46, 0.54);
+      if (roundIndex <= 3) return random(0.52, 0.66);
+      if (roundIndex <= 5) return random(0.62, 0.78);
+      return random(0.75, 0.90);
+    }
+
+    function initGame() {
+      const shuffled = shuffle(AMOUNTS);
+      state = {
+        phase: "select_player_case",
+        cases: shuffled.map((amount, i) => ({ id: i + 1, amount, status: "closed" })),
+        playerCaseId: null,
+        eliminatedAmounts: [],
+        roundIndex: 0,
+        openedThisRound: 0,
+        casesToOpenThisRound: OPEN_PLAN[0],
+        currentOffer: 0,
+        isAnimating: false,
+        finalResult: null
+      };
+
+      document.getElementById("resultModal").classList.remove("show");
+      renderAll();
+      setNarration("命运已经被锁进了26个箱子里。请选择一个属于你的箱子。");
+      setBanker("等待来电", "黑影坐在电话旁，安静地观察你的每一步。");
+    }
+
+    function renderAll() {
+      renderMoneyBoard();
+      renderCases();
+      renderStatus();
+      renderButtons();
+    }
+
+    function renderMoneyBoard() {
+      const board = document.getElementById("moneyBoard");
+      const left = AMOUNTS.slice(0, 13);
+      const right = AMOUNTS.slice(13);
+      board.innerHTML = `
+        <div class="money-column">${left.map(moneyItemHtml).join("")}</div>
+        <div class="money-column">${right.map(moneyItemHtml).join("")}</div>
+      `;
+    }
+
+    function moneyItemHtml(amount) {
+      const eliminated = state.eliminatedAmounts.includes(amount) ? "eliminated" : "";
+      return `<div class="money-item ${eliminated}" data-amount="${amount}">¥${formatMoney(amount)}</div>`;
+    }
+
+    function renderCases() {
+      const grid = document.getElementById("casesGrid");
+      grid.innerHTML = state.cases.map(c => {
+        const disabled = state.isAnimating || c.status === "opened" ||
+          (state.phase === "opening_cases" && c.id === state.playerCaseId) ||
+          (state.phase !== "select_player_case" && state.phase !== "opening_cases") ? "disabled" : "";
+        const label = c.status === "opened" ? `¥${formatMoney(c.amount)}` : String(c.id).padStart(2, "0");
+        return `<button class="case ${c.status}" ${disabled} onclick="handleCaseClick(${c.id})">${label}</button>`;
+      }).join("");
+    }
+
+    function renderStatus() {
+      const phaseNames = {
+        select_player_case: "选择你的箱子",
+        opening_cases: "开箱阶段",
+        banker_offer: "银行报价",
+        final_choice: "最终选择",
+        game_over: "游戏结束"
+      };
+      document.getElementById("phaseText").textContent = phaseNames[state.phase];
+      document.getElementById("playerCaseText").textContent = state.playerCaseId ? `${state.playerCaseId}号` : "未选择";
+      document.getElementById("roundText").textContent = state.phase === "select_player_case" ? "-" : `${state.roundIndex + 1}`;
+      const need = Math.max(0, state.casesToOpenThisRound - state.openedThisRound);
+      document.getElementById("needOpenText").textContent = state.phase === "opening_cases" ? `${need}个` : "-";
+    }
+
+    function renderButtons() {
+      const canChoose = !state.isAnimating && (state.phase === "banker_offer" || state.phase === "final_choice");
+      document.getElementById("dealBtn").disabled = !canChoose;
+      document.getElementById("noDealBtn").disabled = !canChoose;
+    }
+
+    function handleCaseClick(caseId) {
+      if (state.phase === "select_player_case") return selectPlayerCase(caseId);
+      if (state.phase === "opening_cases") return openCase(caseId);
+    }
+
+    function selectPlayerCase(caseId) {
+      if (state.isAnimating) return;
+      const selected = state.cases.find(c => c.id === caseId);
+      selected.status = "player";
+      state.playerCaseId = caseId;
+      state.isAnimating = true;
+      setNarration(`你选择了 ${caseId} 号箱子。灯光聚焦，它正在被推到舞台前方。`);
+      renderAll();
+
+      showCaseShowcase(caseId, null, () => {
+        state.phase = "opening_cases";
+        state.isAnimating = false;
+        setNarration(`你的 ${caseId} 号箱子已经锁定。它将陪你走到最后。第一轮，请慢慢打开6个箱子。`);
+        renderAll();
+      });
+    }
+
+    function openCase(caseId) {
+      if (state.isAnimating) return;
+      const selected = state.cases.find(c => c.id === caseId);
+      if (!selected || selected.status !== "closed" || selected.id === state.playerCaseId) return;
+
+      state.isAnimating = true;
+      setNarration(`${caseId} 号箱子被推向舞台中央……所有人都在等待它打开。`);
+      renderAll();
+
+      showCaseShowcase(caseId, selected.amount, () => {
+        selected.status = "opened";
+        state.eliminatedAmounts.push(selected.amount);
+        state.openedThisRound++;
+
+        const isHuge = selected.amount >= 100000;
+        const isTiny = selected.amount <= 100;
+        setNarration(`打开 ${caseId} 号箱子，里面是 ¥${formatMoney(selected.amount)}。${isHuge ? "全场一片倒吸冷气。" : isTiny ? "这是个好消息，大金额还在场上。" : "局势正在变化。"}`);
+
+        if (isHuge) document.getElementById("app").classList.add("shake");
+        setTimeout(() => document.getElementById("app").classList.remove("shake"), 500);
+
+        state.isAnimating = false;
+        renderAll();
+
+        if (state.openedThisRound >= state.casesToOpenThisRound) {
+          state.isAnimating = true;
+          setTimeout(startBankerOffer, 1900);
+        }
+      });
+    }
+
+    function showCaseShowcase(caseId, amount, onDone) {
+      const overlay = document.getElementById("showcaseOverlay");
+      const frontCase = document.getElementById("showcaseCase");
+      const amountBox = document.getElementById("showcaseAmount");
+
+      frontCase.textContent = String(caseId).padStart(2, "0");
+      frontCase.classList.remove("reveal");
+      amountBox.textContent = amount === null ? "已锁定" : `¥${formatMoney(amount)}`;
+      amountBox.classList.remove("show");
+      overlay.classList.add("show");
+
+      // 慢节奏：先飞到前台，再停顿，再开箱/锁定，再回到舞台。
+      setTimeout(() => {
+        if (amount !== null) frontCase.classList.add("reveal");
+      }, 950);
+
+      setTimeout(() => {
+        amountBox.classList.add("show");
+      }, amount === null ? 1150 : 1550);
+
+      setTimeout(() => {
+        overlay.classList.remove("show");
+        if (typeof onDone === "function") onDone();
+      }, amount === null ? 2400 : 3200);
+    }
+
+    function startBankerOffer() {
+      const remainingCases = state.cases.filter(c => c.status !== "opened");
+      state.phase = remainingCases.length <= 2 ? "final_choice" : "banker_offer";
+
+      const remainingAmounts = remainingCases.map(c => c.amount);
+      const expected = average(remainingAmounts);
+      const factor = getBankerFactor(state.roundIndex);
+      state.currentOffer = Math.max(1, Math.round(expected * factor));
+
+      const line = bankerLines[Math.floor(Math.random() * bankerLines.length)];
+      setNarration(remainingCases.length <= 2 ? "最后两个箱子。银行家打来了最后一通电话。" : "电话响了。银行家正在重新计算你的命运。");
+      setTimeout(() => {
+        setBanker(`¥${formatMoney(state.currentOffer)}`, line);
+        state.isAnimating = false;
+        renderAll();
+      }, 1300);
+    }
+
+    function chooseDeal() {
+      if (state.isAnimating || !(state.phase === "banker_offer" || state.phase === "final_choice")) return;
+      const playerCase = state.cases.find(c => c.id === state.playerCaseId);
+      const remainingCases = state.cases.filter(c => c.status !== "opened");
+      state.finalResult = {
+        choice: "deal",
+        prize: state.currentOffer,
+        playerCaseAmount: playerCase.amount,
+        remainingCases
+      };
+      endGame();
+    }
+
+    function chooseNoDeal() {
+      if (state.isAnimating || !(state.phase === "banker_offer" || state.phase === "final_choice")) return;
+      const remainingCases = state.cases.filter(c => c.status !== "opened");
+
+      if (remainingCases.length <= 2) {
+        const playerCase = state.cases.find(c => c.id === state.playerCaseId);
+        const otherCase = remainingCases.find(c => c.id !== state.playerCaseId);
+        state.finalResult = {
+          choice: "no_deal",
+          prize: playerCase.amount,
+          playerCaseAmount: playerCase.amount,
+          otherCaseAmount: otherCase ? otherCase.amount : null,
+          otherCaseId: otherCase ? otherCase.id : null
+        };
+        endGame();
+        return;
+      }
+
+      state.roundIndex++;
+      state.openedThisRound = 0;
+      state.casesToOpenThisRound = OPEN_PLAN[state.roundIndex] || 1;
+      state.phase = "opening_cases";
+      setBanker("等待来电", "银行家放下了电话。他会继续盯着你。");
+      setNarration(`你拒绝了银行家的报价。下一轮，请打开 ${state.casesToOpenThisRound} 个箱子。`);
+      renderAll();
+    }
+
+    function endGame() {
+      state.phase = "game_over";
+      renderAll();
+      revealFinalResult();
+    }
+
+    function revealFinalResult() {
+      const result = state.finalResult;
+      const modal = document.getElementById("resultModal");
+      document.getElementById("resultTitle").textContent = result.choice === "deal" ? "你选择了 DEAL" : "你选择了 NO DEAL";
+      document.getElementById("resultPrize").textContent = `¥${formatMoney(result.prize)}`;
+      document.getElementById("resultDescription").textContent = result.choice === "deal"
+        ? "你接受了银行家的报价。现在公布箱子里的秘密。"
+        : "你拒绝了银行家。命运回到了你的箱子里。";
+
+      const remainingHtml = result.choice === "deal"
+        ? result.remainingCases.map(c => `<div class="result-box"><div class="tiny">${c.id}号箱子</div><strong>¥${formatMoney(c.amount)}</strong></div>`).join("")
+        : `
+          <div class="result-box"><div class="tiny">你的${state.playerCaseId}号箱子</div><strong>¥${formatMoney(result.playerCaseAmount)}</strong></div>
+          <div class="result-box"><div class="tiny">另一个${result.otherCaseId}号箱子</div><strong>¥${formatMoney(result.otherCaseAmount)}</strong></div>
+        `;
+
+      document.getElementById("resultGrid").innerHTML = remainingHtml;
+      modal.classList.add("show");
+    }
+
+    function closeModalAndRestart() {
+      initGame();
+    }
+
+    function setNarration(text) {
+      const box = document.getElementById("narration");
+      box.textContent = "";
+      let i = 0;
+      const timer = setInterval(() => {
+        box.textContent += text[i] || "";
+        i++;
+        if (i >= text.length) clearInterval(timer);
+      }, 22);
+    }
+
+    function setBanker(amountText, message) {
+      document.getElementById("offerAmount").textContent = amountText;
+      document.getElementById("bankerMessage").textContent = message;
+    }
+
+    initGame();
+  </script>
+<script src="./一掷千金 - Deal or No Deal_files/jquery.js.下载"></script><script src="./一掷千金 - Deal or No Deal_files/Global.js.下载"></script><script src="./一掷千金 - Deal or No Deal_files/Global(1).js.下载"></script><script src="./一掷千金 - Deal or No Deal_files/SoruxGPT.js.下载"></script>
+
+</body></html>
